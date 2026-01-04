@@ -1,0 +1,16 @@
+[project]
+name = "todo-console-app"
+version = "1.0.0"
+description = "In-Memory Console-Based Todo Application for Hackathon-II Phase I"
+readme = "README.md"
+requires-python = ">=3.13"
+authors = [
+    { name = "Claude Code", email = "noreply@anthropic.com" }
+]
+
+[project.urls]
+Homepage = "https://github.com/your-repo/Hackathon-II"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

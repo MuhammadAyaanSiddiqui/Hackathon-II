@@ -1,55 +1,177 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+===================
+Version Change: N/A → 1.0.0
+Rationale: Initial constitution creation for Phase I Todo Application
+
+Modified Principles: N/A (initial creation)
+Added Sections:
+  - Core Principles (6 principles)
+  - Phase I Constraints
+  - Development Standards
+  - Governance
+
+Removed Sections: N/A (initial creation)
+
+Templates Status:
+  ✅ .specify/templates/plan-template.md - Constitution Check section aligns with principles
+  ✅ .specify/templates/spec-template.md - Requirements alignment verified
+  ✅ .specify/templates/tasks-template.md - Task categorization reflects constitution principles
+
+Follow-up TODOs: None
+-->
+
+# In-Memory Console-Based Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development (NON-NEGOTIABLE)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+All implementation MUST strictly follow written specifications. No feature, function, or behavior may be added unless it originates from the specification. This ensures:
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+- Complete traceability from user requirements to implemented code
+- No hidden assumptions or undocumented features
+- Clear acceptance criteria for every deliverable
+- Predictable and verifiable outcomes
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Rationale**: As a learning and demonstration project using Claude Code and Spec-Kit Plus, spec-driven development ensures reproducibility and serves as a reference for proper AI-assisted development methodology.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### II. Correctness First
 
-### [PRINCIPLE_6_NAME]
+Features MUST behave exactly as specified with no deviations, edge-case surprises, or undefined behavior. Every operation must have documented behavior for both success and failure cases.
 
+**Requirements**:
+- All error conditions must be explicitly handled
+- No silent failures or ignored errors
+- User feedback must clearly indicate success or failure
+- Behavior must be deterministic and testable
 
-[PRINCIPLE__DESCRIPTION]
+**Rationale**: Building on correctness from Phase I establishes reliability standards that later phases (web, AI, cloud) will depend upon.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+### III. Simplicity and Clarity
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+Code and behavior MUST be understandable by beginner-to-intermediate developers. Favor explicit, readable code over clever or compact solutions.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Requirements**:
+- Clear variable and function names
+- Self-documenting code structure
+- No unnecessary abstractions
+- Comments only where logic is non-obvious
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+**Rationale**: This project serves as an educational foundation. Simple, clear code ensures maintainability and serves as a learning reference for future contributors.
+
+### IV. Determinism and Testability
+
+Application behavior MUST be predictable and independently verifiable. No randomness, time-dependent behavior (unless explicitly specified), or environmental dependencies.
+
+**Requirements**:
+- All operations produce consistent, repeatable results
+- State changes are explicit and traceable
+- No hidden side effects
+- Test cases can verify exact outcomes
+
+**Rationale**: Deterministic behavior enables reliable testing and builds confidence in the system as complexity grows in later phases.
+
+### V. Clean Separation of Concerns
+
+Code MUST be organized into clearly separated layers: data models, business logic, and user interface. Each layer has a single responsibility.
+
+**Structure**:
+- **Models**: Data structures only (Task representation)
+- **Logic**: Business rules and operations (add, update, delete, mark complete)
+- **Interface**: Console I/O and user interaction
+
+**Rationale**: Clean architecture prepares the codebase for Phase II (web frontend) and Phase III (AI integration) without requiring rewrites.
+
+### VI. No Manual Coding
+
+All code MUST be generated and implemented by Claude Code following Spec-Kit Plus methodology. No manual file editing or coding is permitted.
+
+**Process**:
+- Specifications written in natural language
+- Claude Code generates implementation plans
+- Claude Code writes all source code
+- Human role is review and approval only
+
+**Rationale**: Validates Claude Code's capability to autonomously deliver production-quality software and establishes workflow for AI-driven development.
+
+## Phase I Constraints
+
+**Language**: Python 3.13+ (standard library only)
+
+**Interface**: Command-line console only
+- Text-based menu system
+- Standard input/output
+- Clear prompts and user feedback
+
+**Storage**: In-memory data structures only
+- Python lists/dictionaries
+- No file I/O
+- No databases
+- No external storage of any kind
+- Data exists only during program execution
+
+**Dependencies**: None
+- Standard library only
+- No pip packages
+- No external frameworks
+
+**Development Method**: Claude Code + Spec-Kit Plus
+- All artifacts generated via `/sp.*` commands
+- No manual coding permitted
+
+## Development Standards
+
+### Code Quality
+
+- **Naming**: Descriptive, following Python conventions (PEP 8)
+- **Formatting**: Consistent indentation and spacing
+- **Structure**: Modular functions with single responsibilities
+- **Error Handling**: Explicit try/except where appropriate
+- **No Dead Code**: Remove unused imports, functions, variables
+
+### Console Interface
+
+- **User Prompts**: Clear, concise, unambiguous
+- **Feedback**: Explicit success/error messages
+- **Input Validation**: Graceful handling of invalid input
+- **Menu Structure**: Numbered options, easy navigation
+- **Exit Mechanism**: Clear way to quit application
+
+### Testing and Validation
+
+- Application runs without runtime errors
+- All specified features work as documented
+- Invalid inputs handled gracefully
+- Edge cases addressed (empty list, invalid IDs, etc.)
+
+### Documentation
+
+- Code is self-documenting through clear naming
+- Spec → Plan → Tasks chain is complete and traceable
+- All Prompt History Records (PHRs) captured
+- Architecture Decision Records (ADRs) for significant choices
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**Authority**: This constitution supersedes all other practices, conventions, or preferences for Phase I development.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Compliance**: All code changes, reviews, and approvals MUST verify alignment with these principles. Violations are not permitted.
+
+**Amendment Process**:
+1. Proposed changes must be documented with rationale
+2. Impact analysis on existing code and future phases required
+3. Approval needed before proceeding
+4. Migration plan for existing code if applicable
+5. Constitution version incremented per semantic versioning
+
+**Version Control**: This constitution follows semantic versioning:
+- **MAJOR**: Backward-incompatible principle removal or redefinition
+- **MINOR**: New principle added or material expansion
+- **PATCH**: Clarifications, wording fixes, non-semantic changes
+
+**Complexity Justification**: Any violation of simplicity principles (additional dependencies, framework usage, persistence) MUST be explicitly justified in the implementation plan with evidence that simpler alternatives are insufficient.
+
+**Development Guidance**: Runtime development follows CLAUDE.md for Claude Code operational instructions.
+
+**Version**: 1.0.0 | **Ratified**: 2026-01-04 | **Last Amended**: 2026-01-04
